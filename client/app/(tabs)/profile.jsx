@@ -1,32 +1,35 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { logoutAction } from '../(redux)/slice/authSlice'
+import { useRouter } from 'expo-router'
+import { useDispatch, useSelector } from 'react-redux'
 
 export default function Profile() {
-  //   const router = useRouter();
-  //   const dispatch = useDispatch();
-  //   const user = useSelector((state) => state.auth.user);
+  const router = useRouter()
+  const dispatch = useDispatch()
+  const state = useSelector((state) => state)
+  //   console.log(state?.user?.email);
+  //   console.log("user",user.email)
 
   const handleLogout = () => {
-    // dispatch(logoutAction());
-    // router.push("/auth/login");
+    dispatch(logoutAction())
+    router.push('/auth/login')
   }
 
   return (
-
-      <View style={styles.container}>
-        <Text style={styles.title}>User Profile</Text>
-        {"user" ? (
-          <>
-            <Text style={styles.text}>Email:"JAmil@gmail.com"</Text>
-            <TouchableOpacity style={styles.button} onPress={handleLogout}>
-              <Text style={styles.buttonText}>Logout</Text>
-            </TouchableOpacity>
-          </>
-        ) : (
-          <Text style={styles.text}>No user logged in</Text>
-        )}
-      </View>
-  
+    <View style={styles.container}>
+      <Text style={styles.title}>User Profile</Text>
+      {'user' ? (
+        <>
+          <Text style={styles.text}>Email:{'email' || '@gmail.com'}</Text>
+          <TouchableOpacity style={styles.button} onPress={handleLogout}>
+            <Text style={styles.buttonText}>Logout</Text>
+          </TouchableOpacity>
+        </>
+      ) : (
+        <Text style={styles.text}>No user logged in</Text>
+      )}
+    </View>
   )
 }
 
